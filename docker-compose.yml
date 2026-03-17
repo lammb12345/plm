@@ -1,0 +1,11 @@
+version: "3.9"
+
+services:
+  plm:
+    build: .
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      # Persist Telegram session so re-auth is not needed after restart
+      - ./plm_session.session:/app/plm_session.session
